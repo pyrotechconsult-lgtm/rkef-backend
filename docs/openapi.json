@@ -1,0 +1,3886 @@
+{
+ "components": {
+  "schemas": {
+   "Assay": {
+    "additionalProperties": false,
+    "description": "Dry-basis wt%. Ni, Fe, Co, P, S elemental; the rest as oxides.",
+    "properties": {
+     "Al2O3": {
+      "default": 2.2,
+      "maximum": 20.0,
+      "minimum": 0.0,
+      "title": "Al2O3",
+      "type": "number"
+     },
+     "CaO": {
+      "default": 0.4,
+      "maximum": 20.0,
+      "minimum": 0.0,
+      "title": "Cao",
+      "type": "number"
+     },
+     "Co": {
+      "default": 0.05,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Co",
+      "type": "number"
+     },
+     "Cr2O3": {
+      "default": 1.0,
+      "maximum": 5.0,
+      "minimum": 0.0,
+      "title": "Cr2O3",
+      "type": "number"
+     },
+     "Fe": {
+      "default": 17,
+      "maximum": 50.0,
+      "minimum": 3.0,
+      "title": "Fe",
+      "type": "number"
+     },
+     "LOI": {
+      "default": 9.0,
+      "maximum": 25.0,
+      "minimum": 0.0,
+      "title": "Loi",
+      "type": "number"
+     },
+     "MgO": {
+      "default": 22,
+      "maximum": 45.0,
+      "minimum": 0.5,
+      "title": "Mgo",
+      "type": "number"
+     },
+     "MnO": {
+      "default": 0.3,
+      "maximum": 3.0,
+      "minimum": 0.0,
+      "title": "Mno",
+      "type": "number"
+     },
+     "Ni": {
+      "default": 1.8,
+      "maximum": 6.0,
+      "minimum": 0.2,
+      "title": "Ni",
+      "type": "number"
+     },
+     "P": {
+      "default": 0.005,
+      "maximum": 0.5,
+      "minimum": 0.0,
+      "title": "P",
+      "type": "number"
+     },
+     "S": {
+      "default": 0.03,
+      "maximum": 2.0,
+      "minimum": 0.0,
+      "title": "S",
+      "type": "number"
+     },
+     "SiO2": {
+      "default": 38,
+      "maximum": 70.0,
+      "minimum": 2.0,
+      "title": "Sio2",
+      "type": "number"
+     },
+     "TiO2": {
+      "default": 0.05,
+      "maximum": 2.0,
+      "minimum": 0.0,
+      "title": "Tio2",
+      "type": "number"
+     }
+    },
+    "title": "Assay",
+    "type": "object"
+   },
+   "BlendReq": {
+    "additionalProperties": false,
+    "properties": {
+     "dry_target_tph": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dry Target Tph"
+     },
+     "flux": {
+      "items": {
+       "$ref": "#/components/schemas/Lot"
+      },
+      "maxItems": 6,
+      "title": "Flux",
+      "type": "array"
+     },
+     "limits": {
+      "additionalProperties": {
+       "items": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "type": "array"
+      },
+      "title": "Limits",
+      "type": "object"
+     },
+     "lots": {
+      "items": {
+       "$ref": "#/components/schemas/Lot"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Lots",
+      "type": "array"
+     }
+    },
+    "required": [
+     "lots"
+    ],
+    "title": "BlendReq",
+    "type": "object"
+   },
+   "Coal": {
+    "additionalProperties": false,
+    "description": "As-received proximate analysis, wt%; sulphur is counted inside VM.",
+    "properties": {
+     "ash": {
+      "default": 7,
+      "maximum": 60.0,
+      "minimum": 0.0,
+      "title": "Ash",
+      "type": "number"
+     },
+     "fc": {
+      "default": 45,
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Fc",
+      "type": "number"
+     },
+     "moisture": {
+      "default": 10,
+      "maximum": 60.0,
+      "minimum": 0.0,
+      "title": "Moisture",
+      "type": "number"
+     },
+     "s": {
+      "default": 0.5,
+      "maximum": 10.0,
+      "minimum": 0.0,
+      "title": "S",
+      "type": "number"
+     },
+     "vm": {
+      "default": 38,
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Vm",
+      "type": "number"
+     }
+    },
+    "title": "Coal",
+    "type": "object"
+   },
+   "Dryer": {
+    "additionalProperties": false,
+    "properties": {
+     "diameter_m": {
+      "default": 5.0,
+      "maximum": 8.0,
+      "minimum": 1.5,
+      "title": "Diameter M",
+      "type": "number"
+     },
+     "hgg_max_mw": {
+      "default": 16,
+      "description": "hot-gas generator thermal limit, LHV",
+      "maximum": 80.0,
+      "minimum": 0.0,
+      "title": "Hgg Max Mw",
+      "type": "number"
+     },
+     "length_m": {
+      "default": 40,
+      "maximum": 80.0,
+      "minimum": 10.0,
+      "title": "Length M",
+      "type": "number"
+     },
+     "moisture_out_pct": {
+      "default": 20,
+      "description": "set-point, wet basis",
+      "maximum": 35.0,
+      "minimum": 5.0,
+      "title": "Moisture Out Pct",
+      "type": "number"
+     },
+     "recycle_offgas": {
+      "default": 0.3,
+      "description": "share of kiln off-gas sent to the dryer",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Recycle Offgas",
+      "type": "number"
+     },
+     "ua_kw_k": {
+      "default": 75,
+      "maximum": 400.0,
+      "minimum": 5.0,
+      "title": "Ua Kw K",
+      "type": "number"
+     }
+    },
+    "title": "Dryer",
+    "type": "object"
+   },
+   "Event": {
+    "additionalProperties": false,
+    "properties": {
+     "duration_min": {
+      "default": 0,
+      "minimum": 0.0,
+      "title": "Duration Min",
+      "type": "number"
+     },
+     "event_id": {
+      "default": "",
+      "title": "Event Id",
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "set",
+       "ramp",
+       "ore",
+       "power_cap",
+       "tap_delay",
+       "shell_loss",
+       "sensor",
+       "ring",
+       "dust_return",
+       "host",
+       "carbon_reactivity",
+       "delay",
+       "leak",
+       "lab",
+       "solver_timeout"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "note": {
+      "default": "",
+      "title": "Note",
+      "type": "string"
+     },
+     "t_min": {
+      "minimum": 0.0,
+      "title": "T Min",
+      "type": "number"
+     },
+     "target": {
+      "default": "",
+      "title": "Target",
+      "type": "string"
+     },
+     "value": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Value"
+     }
+    },
+    "required": [
+     "t_min",
+     "kind"
+    ],
+    "title": "Event",
+    "type": "object"
+   },
+   "EventPost": {
+    "additionalProperties": false,
+    "properties": {
+     "base_version": {
+      "description": "run version the caller has seen",
+      "minimum": 1.0,
+      "title": "Base Version",
+      "type": "integer"
+     },
+     "events": {
+      "items": {
+       "$ref": "#/components/schemas/Event"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Events",
+      "type": "array"
+     }
+    },
+    "required": [
+     "base_version",
+     "events"
+    ],
+    "title": "EventPost",
+    "type": "object"
+   },
+   "ForecastReq": {
+    "additionalProperties": false,
+    "properties": {
+     "hours": {
+      "default": 6,
+      "exclusiveMinimum": 0.5,
+      "maximum": 12.0,
+      "title": "Hours",
+      "type": "number"
+     },
+     "moves": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "description": "absolute set-points for the proposed case",
+      "propertyNames": {
+       "enum": [
+        "kiln_mw",
+        "ef_mw",
+        "carbon_tph",
+        "wet_tph"
+       ]
+      },
+      "title": "Moves",
+      "type": "object"
+     },
+     "uncertainty": {
+      "default": true,
+      "title": "Uncertainty",
+      "type": "boolean"
+     }
+    },
+    "title": "ForecastReq",
+    "type": "object"
+   },
+   "Furnace": {
+    "additionalProperties": false,
+    "properties": {
+     "bank_t": {
+      "default": 150,
+      "maximum": 1500.0,
+      "minimum": 20.0,
+      "title": "Bank T",
+      "type": "number"
+     },
+     "bath_contact": {
+      "default": 0.47,
+      "description": "shape factor f in bath resistance 1/(kappa d f); take it from an electrode dip test",
+      "maximum": 4.0,
+      "minimum": 0.05,
+      "title": "Bath Contact",
+      "type": "number"
+     },
+     "cooling": {
+      "default": "copper_cooler",
+      "enum": [
+       "water_spray",
+       "copper_cooler",
+       "air"
+      ],
+      "title": "Cooling",
+      "type": "string"
+     },
+     "electrode_d_m": {
+      "default": 1.4,
+      "maximum": 2.2,
+      "minimum": 0.3,
+      "title": "Electrode D M",
+      "type": "number"
+     },
+     "electrode_kg_t": {
+      "default": 1.7,
+      "description": "kg electrode carbon per t calcine",
+      "maximum": 10.0,
+      "minimum": 0.0,
+      "title": "Electrode Kg T",
+      "type": "number"
+     },
+     "exchange_min": {
+      "default": 40,
+      "description": "slag-metal Ni exchange time at 0.30 Pa.s",
+      "maximum": 600.0,
+      "minimum": 2.0,
+      "title": "Exchange Min",
+      "type": "number"
+     },
+     "hearth": {
+      "default": "magnesia_97",
+      "enum": [
+       "high_alumina_70",
+       "fireclay_42",
+       "magnesia_chrome",
+       "magnesia_97",
+       "magnesia_carbon",
+       "alumina_castable",
+       "insulating_brick",
+       "calcium_silicate"
+      ],
+      "title": "Hearth",
+      "type": "string"
+     },
+     "hearth_backup": {
+      "default": "fireclay_42",
+      "enum": [
+       "high_alumina_70",
+       "fireclay_42",
+       "magnesia_chrome",
+       "magnesia_97",
+       "magnesia_carbon",
+       "alumina_castable",
+       "insulating_brick",
+       "calcium_silicate"
+      ],
+      "title": "Hearth Backup",
+      "type": "string"
+     },
+     "hearth_backup_m": {
+      "default": 0.45,
+      "maximum": 1.5,
+      "minimum": 0.0,
+      "title": "Hearth Backup M",
+      "type": "number"
+     },
+     "hearth_d_m": {
+      "default": 15.5,
+      "maximum": 30.0,
+      "minimum": 6.0,
+      "title": "Hearth D M",
+      "type": "number"
+     },
+     "hearth_m": {
+      "default": 0.9,
+      "maximum": 2.5,
+      "minimum": 0.3,
+      "title": "Hearth M",
+      "type": "number"
+     },
+     "height_m": {
+      "default": 5.6,
+      "maximum": 9.0,
+      "minimum": 2.5,
+      "title": "Height M",
+      "type": "number"
+     },
+     "k_ni_exchange": {
+      "default": 190,
+      "description": "(xNi xFeO)/(xFe xNiO) at 1600 degC, mole basis; fitted with entrainment to ten published smelters",
+      "maximum": 5000.0,
+      "minimum": 5.0,
+      "title": "K Ni Exchange",
+      "type": "number"
+     },
+     "leak_air_kg_s": {
+      "default": 3.0,
+      "maximum": 40.0,
+      "minimum": 0.0,
+      "title": "Leak Air Kg S",
+      "type": "number"
+     },
+     "loss_elec": {
+      "default": 0.045,
+      "description": "busbar/transformer loss fraction downstream of meter",
+      "maximum": 0.2,
+      "minimum": 0.0,
+      "title": "Loss Elec",
+      "type": "number"
+     },
+     "metal_depth_m": {
+      "default": 0.32,
+      "maximum": 1.2,
+      "minimum": 0.1,
+      "title": "Metal Depth M",
+      "type": "number"
+     },
+     "metal_tap_every_h": {
+      "default": 6,
+      "maximum": 48.0,
+      "minimum": 1.0,
+      "title": "Metal Tap Every H",
+      "type": "number"
+     },
+     "metal_tap_t_h": {
+      "default": 80,
+      "maximum": 400.0,
+      "minimum": 5.0,
+      "title": "Metal Tap T H",
+      "type": "number"
+     },
+     "reactance_mohm": {
+      "default": 3.0,
+      "maximum": 10.0,
+      "minimum": 0.2,
+      "title": "Reactance Mohm",
+      "type": "number"
+     },
+     "rect_length_m": {
+      "default": 24,
+      "maximum": 40.0,
+      "minimum": 8.0,
+      "title": "Rect Length M",
+      "type": "number"
+     },
+     "roof_h_kw_m2k": {
+      "default": 0.0045,
+      "description": "roof overall loss coefficient",
+      "maximum": 0.1,
+      "minimum": 0.001,
+      "title": "Roof H Kw M2K",
+      "type": "number"
+     },
+     "settle_ref_min": {
+      "default": 20,
+      "description": "metal droplet settling time at 0.30 Pa.s and 1.15 m slag; sets entrained metal",
+      "maximum": 240.0,
+      "minimum": 1.0,
+      "title": "Settle Ref Min",
+      "type": "number"
+     },
+     "shape": {
+      "default": "round_3",
+      "enum": [
+       "round_3",
+       "rect_6"
+      ],
+      "title": "Shape",
+      "type": "string"
+     },
+     "slag_depth_m": {
+      "default": 1.15,
+      "maximum": 3.0,
+      "minimum": 0.5,
+      "title": "Slag Depth M",
+      "type": "number"
+     },
+     "slag_tap_every_h": {
+      "default": 3,
+      "maximum": 24.0,
+      "minimum": 0.5,
+      "title": "Slag Tap Every H",
+      "type": "number"
+     },
+     "slag_tap_t_h": {
+      "default": 150,
+      "maximum": 900.0,
+      "minimum": 10.0,
+      "title": "Slag Tap T H",
+      "type": "number"
+     },
+     "trafo_mva": {
+      "default": 42,
+      "maximum": 200.0,
+      "minimum": 3.0,
+      "title": "Trafo Mva",
+      "type": "number"
+     },
+     "v_secondary": {
+      "default": 900,
+      "description": "line-to-line, furnace side",
+      "maximum": 2500.0,
+      "minimum": 100.0,
+      "title": "V Secondary",
+      "type": "number"
+     },
+     "wall": {
+      "default": "magnesia_97",
+      "enum": [
+       "high_alumina_70",
+       "fireclay_42",
+       "magnesia_chrome",
+       "magnesia_97",
+       "magnesia_carbon",
+       "alumina_castable",
+       "insulating_brick",
+       "calcium_silicate"
+      ],
+      "title": "Wall",
+      "type": "string"
+     },
+     "wall_m": {
+      "default": 0.6,
+      "maximum": 1.5,
+      "minimum": 0.1,
+      "title": "Wall M",
+      "type": "number"
+     }
+    },
+    "title": "Furnace",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "ImportReq": {
+    "additionalProperties": false,
+    "properties": {
+     "csv": {
+      "maxLength": 2500000,
+      "title": "Csv",
+      "type": "string"
+     },
+     "known_ids": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Known Ids"
+     },
+     "template": {
+      "title": "Template",
+      "type": "string"
+     }
+    },
+    "required": [
+     "template",
+     "csv"
+    ],
+    "title": "ImportReq",
+    "type": "object"
+   },
+   "Kiln": {
+    "additionalProperties": false,
+    "properties": {
+     "bed_density": {
+      "default": 1150,
+      "maximum": 2000.0,
+      "minimum": 600.0,
+      "title": "Bed Density",
+      "type": "number"
+     },
+     "brick": {
+      "default": "high_alumina_70",
+      "enum": [
+       "high_alumina_70",
+       "fireclay_42",
+       "magnesia_chrome",
+       "magnesia_97",
+       "magnesia_carbon",
+       "alumina_castable",
+       "insulating_brick",
+       "calcium_silicate"
+      ],
+      "title": "Brick",
+      "type": "string"
+     },
+     "brick_m": {
+      "default": 0.2,
+      "maximum": 0.35,
+      "minimum": 0.08,
+      "title": "Brick M",
+      "type": "number"
+     },
+     "carbon_reactivity": {
+      "default": 1.0,
+      "maximum": 5.0,
+      "minimum": 0.1,
+      "title": "Carbon Reactivity",
+      "type": "number"
+     },
+     "cells": {
+      "default": 24,
+      "description": "axial cells; pre-reduction still rises on finer meshes, calcine temperature does not",
+      "maximum": 48.0,
+      "minimum": 8.0,
+      "title": "Cells",
+      "type": "integer"
+     },
+     "conv_coef": {
+      "default": 0.4,
+      "description": "coefficient a in gas-to-bed h = a G^0.62, W/m2K with G in kg/m2h. No laterite-specific validation found: calibrate",
+      "maximum": 2.0,
+      "minimum": 0.05,
+      "title": "Conv Coef",
+      "type": "number"
+     },
+     "dust_pct": {
+      "default": 18,
+      "description": "entrained % of dry feed at 5 m/s feed-end gas velocity; the reported dust rate follows from the actual velocity",
+      "maximum": 60.0,
+      "minimum": 0.0,
+      "title": "Dust Pct",
+      "type": "number"
+     },
+     "excess_air": {
+      "default": 1.08,
+      "description": "burner air / stoichiometric for burner fuel",
+      "maximum": 2.0,
+      "minimum": 0.8,
+      "title": "Excess Air",
+      "type": "number"
+     },
+     "flame_frac": {
+      "default": 0.22,
+      "description": "flame length / kiln length",
+      "maximum": 0.5,
+      "minimum": 0.08,
+      "title": "Flame Frac",
+      "type": "number"
+     },
+     "insul": {
+      "default": "calcium_silicate",
+      "enum": [
+       "high_alumina_70",
+       "fireclay_42",
+       "magnesia_chrome",
+       "magnesia_97",
+       "magnesia_carbon",
+       "alumina_castable",
+       "insulating_brick",
+       "calcium_silicate"
+      ],
+      "title": "Insul",
+      "type": "string"
+     },
+     "insul_m": {
+      "default": 0.02,
+      "maximum": 0.12,
+      "minimum": 0.0,
+      "title": "Insul M",
+      "type": "number"
+     },
+     "leak_feed_kg_s": {
+      "default": 5.0,
+      "maximum": 30.0,
+      "minimum": 0.0,
+      "title": "Leak Feed Kg S",
+      "type": "number"
+     },
+     "leak_hood_kg_s": {
+      "default": 2.2,
+      "maximum": 20.0,
+      "minimum": 0.0,
+      "title": "Leak Hood Kg S",
+      "type": "number"
+     },
+     "length_m": {
+      "default": 110,
+      "maximum": 200.0,
+      "minimum": 30.0,
+      "title": "Length M",
+      "type": "number"
+     },
+     "lifter_factor": {
+      "default": 1.2,
+      "description": "heat-transfer multiplier in the drying zone",
+      "maximum": 4.0,
+      "minimum": 1.0,
+      "title": "Lifter Factor",
+      "type": "number"
+     },
+     "peclet": {
+      "default": 32,
+      "description": "axial Peclet number of the bed; take it from a tracer test. Keeps results independent of the cell count when cells >= peclet/2",
+      "maximum": 200.0,
+      "minimum": 4.0,
+      "title": "Peclet",
+      "type": "number"
+     },
+     "repose_deg": {
+      "default": 38,
+      "maximum": 50.0,
+      "minimum": 25.0,
+      "title": "Repose Deg",
+      "type": "number"
+     },
+     "ring_m": {
+      "default": 0.0,
+      "description": "ring thickness",
+      "maximum": 0.6,
+      "minimum": 0.0,
+      "title": "Ring M",
+      "type": "number"
+     },
+     "ring_x": {
+      "default": 0.75,
+      "description": "axial position of an accretion ring, 0=feed end",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Ring X",
+      "type": "number"
+     },
+     "rpm": {
+      "default": 0.85,
+      "maximum": 2.0,
+      "minimum": 0.1,
+      "title": "Rpm",
+      "type": "number"
+     },
+     "secondary_air_C": {
+      "default": 60,
+      "maximum": 900.0,
+      "minimum": 0.0,
+      "title": "Secondary Air C",
+      "type": "number"
+     },
+     "shell_air_share": {
+      "default": 0.85,
+      "description": "shell-fan air / stoichiometric for bed volatiles",
+      "maximum": 1.5,
+      "minimum": 0.0,
+      "title": "Shell Air Share",
+      "type": "number"
+     },
+     "shell_d_m": {
+      "default": 5.2,
+      "maximum": 7.5,
+      "minimum": 2.5,
+      "title": "Shell D M",
+      "type": "number"
+     },
+     "shell_m": {
+      "default": 0.032,
+      "maximum": 0.09,
+      "minimum": 0.015,
+      "title": "Shell M",
+      "type": "number"
+     },
+     "slope_deg": {
+      "default": 1.5,
+      "maximum": 4.0,
+      "minimum": 0.5,
+      "title": "Slope Deg",
+      "type": "number"
+     }
+    },
+    "title": "Kiln",
+    "type": "object"
+   },
+   "Lot": {
+    "additionalProperties": false,
+    "properties": {
+     "assay": {
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "title": "Assay",
+      "type": "object"
+     },
+     "max_tph": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max Tph"
+     },
+     "moisture_pct": {
+      "exclusiveMaximum": 60.0,
+      "minimum": 0.0,
+      "title": "Moisture Pct",
+      "type": "number"
+     },
+     "name": {
+      "maxLength": 60,
+      "title": "Name",
+      "type": "string"
+     },
+     "price_per_wmt": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Price Per Wmt"
+     },
+     "stock_t": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Stock T"
+     },
+     "wet_tph": {
+      "default": 0,
+      "minimum": 0.0,
+      "title": "Wet Tph",
+      "type": "number"
+     }
+    },
+    "required": [
+     "name",
+     "moisture_pct",
+     "assay"
+    ],
+    "title": "Lot",
+    "type": "object"
+   },
+   "Materials": {
+    "additionalProperties": false,
+    "properties": {
+     "coarse_fraction": {
+      "default": 0.25,
+      "description": "+25 mm fraction, slows kinetics and entrainment",
+      "maximum": 0.9,
+      "minimum": 0.0,
+      "title": "Coarse Fraction",
+      "type": "number"
+     },
+     "flux_type": {
+      "default": "burnt_lime",
+      "enum": [
+       "none",
+       "burnt_lime",
+       "limestone",
+       "dolomite",
+       "silica"
+      ],
+      "title": "Flux Type",
+      "type": "string"
+     },
+     "fuel": {
+      "$ref": "#/components/schemas/Coal",
+      "default": {
+       "ash": 7.0,
+       "fc": 45.0,
+       "moisture": 10.0,
+       "s": 0.5,
+       "vm": 38.0
+      }
+     },
+     "fuel_type": {
+      "default": "coal",
+      "enum": [
+       "coal",
+       "natural_gas",
+       "hydrogen",
+       "producer_gas"
+      ],
+      "title": "Fuel Type",
+      "type": "string"
+     },
+     "mineral_host": {
+      "default": "serpentine_goethite",
+      "enum": [
+       "serpentine_goethite",
+       "garnierite_rich",
+       "goethite_rich",
+       "olivine_bearing"
+      ],
+      "title": "Mineral Host",
+      "type": "string"
+     },
+     "moisture_pct": {
+      "default": 32,
+      "exclusiveMaximum": 60.0,
+      "minimum": 0.0,
+      "title": "Moisture Pct",
+      "type": "number"
+     },
+     "ore": {
+      "$ref": "#/components/schemas/Assay",
+      "default": {
+       "Al2O3": 2.2,
+       "CaO": 0.4,
+       "Co": 0.05,
+       "Cr2O3": 1.0,
+       "Fe": 17.0,
+       "LOI": 9.0,
+       "MgO": 22.0,
+       "MnO": 0.3,
+       "Ni": 1.8,
+       "P": 0.005,
+       "S": 0.03,
+       "SiO2": 38.0,
+       "TiO2": 0.05
+      }
+     },
+     "reductant": {
+      "$ref": "#/components/schemas/Coal",
+      "default": {
+       "ash": 9.0,
+       "fc": 62.0,
+       "moisture": 7.0,
+       "s": 0.5,
+       "vm": 22.0
+      }
+     }
+    },
+    "title": "Materials",
+    "type": "object"
+   },
+   "Money": {
+    "additionalProperties": false,
+    "properties": {
+     "captive_share": {
+      "default": 0,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Captive Share",
+      "type": "number"
+     },
+     "factors": {
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "propertyNames": {
+       "enum": [
+        "purchased_power_t_mwh",
+        "captive_power_t_mwh"
+       ]
+      },
+      "title": "Factors",
+      "type": "object"
+     },
+     "prices": {
+      "additionalProperties": true,
+      "propertyNames": {
+       "enum": [
+        "currency",
+        "ore_per_wmt",
+        "reductant_per_t",
+        "fuel_per_t",
+        "flux_per_t",
+        "electrode_per_t",
+        "electricity_per_mwh",
+        "demand_charge_per_h",
+        "fixed_per_h",
+        "ni_value_per_t",
+        "ni_payable_pct"
+       ]
+      },
+      "title": "Prices",
+      "type": "object"
+     }
+    },
+    "title": "Money",
+    "type": "object"
+   },
+   "MpcReq": {
+    "additionalProperties": false,
+    "properties": {
+     "hybrid": {
+      "default": true,
+      "title": "Hybrid",
+      "type": "boolean"
+     },
+     "mvs": {
+      "items": {
+       "enum": [
+        "kiln_mw",
+        "ef_mw",
+        "carbon_tph",
+        "wet_tph"
+       ],
+       "type": "string"
+      },
+      "maxItems": 4,
+      "minItems": 1,
+      "title": "Mvs",
+      "type": "array"
+     },
+     "targets": {
+      "additionalProperties": {
+       "items": {
+        "type": "number"
+       },
+       "type": "array"
+      },
+      "title": "Targets",
+      "type": "object"
+     },
+     "verify": {
+      "default": true,
+      "description": "re-simulate the first move on the high-fidelity model",
+      "title": "Verify",
+      "type": "boolean"
+     }
+    },
+    "title": "MpcReq",
+    "type": "object"
+   },
+   "Operation": {
+    "additionalProperties": false,
+    "properties": {
+     "ambient_C": {
+      "default": 30,
+      "maximum": 50.0,
+      "minimum": -10.0,
+      "title": "Ambient C",
+      "type": "number"
+     },
+     "carbon_tph": {
+      "default": 2.6,
+      "description": "fixed carbon in reductant, per kiln",
+      "maximum": 60.0,
+      "minimum": 0.0,
+      "title": "Carbon Tph",
+      "type": "number"
+     },
+     "charge_tph": {
+      "anyOf": [
+       {
+        "maximum": 900.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "furnace charge; null = local bank-level loop",
+      "title": "Charge Tph"
+     },
+     "ef_mw": {
+      "default": 32,
+      "description": "metered real power, per furnace",
+      "maximum": 180.0,
+      "minimum": 0.0,
+      "title": "Ef Mw",
+      "type": "number"
+     },
+     "flux_tph": {
+      "default": 2.0,
+      "description": "dry CaO equivalent (SiO2 for silica), per kiln",
+      "maximum": 60.0,
+      "minimum": 0.0,
+      "title": "Flux Tph",
+      "type": "number"
+     },
+     "kiln_mw": {
+      "default": 49,
+      "description": "burner fuel, LHV basis, per kiln",
+      "maximum": 300.0,
+      "minimum": 0.0,
+      "title": "Kiln Mw",
+      "type": "number"
+     },
+     "product": {
+      "default": "FeNi",
+      "enum": [
+       "FeNi",
+       "NPI"
+      ],
+      "title": "Product",
+      "type": "string"
+     },
+     "rain_mm_h": {
+      "default": 0.0,
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Rain Mm H",
+      "type": "number"
+     },
+     "wet_tph": {
+      "default": 100,
+      "description": "wet ore per kiln",
+      "exclusiveMinimum": 0.0,
+      "maximum": 800.0,
+      "title": "Wet Tph",
+      "type": "number"
+     },
+     "wind_m_s": {
+      "default": 2.0,
+      "maximum": 25.0,
+      "minimum": 0.0,
+      "title": "Wind M S",
+      "type": "number"
+     }
+    },
+    "title": "Operation",
+    "type": "object"
+   },
+   "Plant": {
+    "additionalProperties": false,
+    "properties": {
+     "allocation": {
+      "anyOf": [
+       {
+        "items": {
+         "items": {
+          "type": "number"
+         },
+         "type": "array"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "kiln x furnace split; rows sum to 1",
+      "title": "Allocation"
+     },
+     "dryer": {
+      "$ref": "#/components/schemas/Dryer",
+      "default": {
+       "diameter_m": 5.0,
+       "hgg_max_mw": 16.0,
+       "length_m": 40.0,
+       "moisture_out_pct": 20.0,
+       "recycle_offgas": 0.3,
+       "ua_kw_k": 75.0
+      }
+     },
+     "furnace": {
+      "$ref": "#/components/schemas/Furnace",
+      "default": {
+       "bank_t": 150.0,
+       "bath_contact": 0.47,
+       "cooling": "copper_cooler",
+       "electrode_d_m": 1.4,
+       "electrode_kg_t": 1.7,
+       "exchange_min": 40.0,
+       "hearth": "magnesia_97",
+       "hearth_backup": "fireclay_42",
+       "hearth_backup_m": 0.45,
+       "hearth_d_m": 15.5,
+       "hearth_m": 0.9,
+       "height_m": 5.6,
+       "k_ni_exchange": 190.0,
+       "leak_air_kg_s": 3.0,
+       "loss_elec": 0.045,
+       "metal_depth_m": 0.32,
+       "metal_tap_every_h": 6.0,
+       "metal_tap_t_h": 80.0,
+       "reactance_mohm": 3.0,
+       "rect_length_m": 24.0,
+       "roof_h_kw_m2k": 0.0045,
+       "settle_ref_min": 20.0,
+       "shape": "round_3",
+       "slag_depth_m": 1.15,
+       "slag_tap_every_h": 3.0,
+       "slag_tap_t_h": 150.0,
+       "trafo_mva": 42.0,
+       "v_secondary": 900.0,
+       "wall": "magnesia_97",
+       "wall_m": 0.6
+      }
+     },
+     "kiln": {
+      "$ref": "#/components/schemas/Kiln",
+      "default": {
+       "bed_density": 1150.0,
+       "brick": "high_alumina_70",
+       "brick_m": 0.2,
+       "carbon_reactivity": 1.0,
+       "cells": 24,
+       "conv_coef": 0.4,
+       "dust_pct": 18.0,
+       "excess_air": 1.08,
+       "flame_frac": 0.22,
+       "insul": "calcium_silicate",
+       "insul_m": 0.02,
+       "leak_feed_kg_s": 5.0,
+       "leak_hood_kg_s": 2.2,
+       "length_m": 110.0,
+       "lifter_factor": 1.2,
+       "peclet": 32.0,
+       "repose_deg": 38.0,
+       "ring_m": 0.0,
+       "ring_x": 0.75,
+       "rpm": 0.85,
+       "secondary_air_C": 60.0,
+       "shell_air_share": 0.85,
+       "shell_d_m": 5.2,
+       "shell_m": 0.032,
+       "slope_deg": 1.5
+      }
+     },
+     "n_furnaces": {
+      "default": 1,
+      "maximum": 3.0,
+      "minimum": 1.0,
+      "title": "N Furnaces",
+      "type": "integer"
+     },
+     "n_kilns": {
+      "default": 1,
+      "maximum": 4.0,
+      "minimum": 1.0,
+      "title": "N Kilns",
+      "type": "integer"
+     },
+     "transfer": {
+      "$ref": "#/components/schemas/Transfer",
+      "default": {
+       "air_kg_s": 0.02,
+       "bin_cap_t": 180.0,
+       "bin_init_t": 70.0,
+       "delay_min": 20.0,
+       "ua_kw_k": 1.6
+      }
+     }
+    },
+    "title": "Plant",
+    "type": "object"
+   },
+   "Review": {
+    "additionalProperties": false,
+    "properties": {
+     "decision": {
+      "enum": [
+       "accept",
+       "reject",
+       "comment"
+      ],
+      "title": "Decision",
+      "type": "string"
+     },
+     "reason": {
+      "maxLength": 500,
+      "minLength": 3,
+      "title": "Reason",
+      "type": "string"
+     },
+     "version": {
+      "minimum": 1.0,
+      "title": "Version",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "decision",
+     "reason",
+     "version"
+    ],
+    "title": "Review",
+    "type": "object"
+   },
+   "Scenario": {
+    "additionalProperties": false,
+    "properties": {
+     "events": {
+      "items": {
+       "$ref": "#/components/schemas/Event"
+      },
+      "maxItems": 100,
+      "title": "Events",
+      "type": "array"
+     },
+     "materials": {
+      "$ref": "#/components/schemas/Materials",
+      "default": {
+       "coarse_fraction": 0.25,
+       "flux_type": "burnt_lime",
+       "fuel": {
+        "ash": 7.0,
+        "fc": 45.0,
+        "moisture": 10.0,
+        "s": 0.5,
+        "vm": 38.0
+       },
+       "fuel_type": "coal",
+       "mineral_host": "serpentine_goethite",
+       "moisture_pct": 32.0,
+       "ore": {
+        "Al2O3": 2.2,
+        "CaO": 0.4,
+        "Co": 0.05,
+        "Cr2O3": 1.0,
+        "Fe": 17.0,
+        "LOI": 9.0,
+        "MgO": 22.0,
+        "MnO": 0.3,
+        "Ni": 1.8,
+        "P": 0.005,
+        "S": 0.03,
+        "SiO2": 38.0,
+        "TiO2": 0.05
+       },
+       "reductant": {
+        "ash": 9.0,
+        "fc": 62.0,
+        "moisture": 7.0,
+        "s": 0.5,
+        "vm": 22.0
+       }
+      }
+     },
+     "name": {
+      "default": "Base FeNi",
+      "maxLength": 120,
+      "title": "Name",
+      "type": "string"
+     },
+     "operation": {
+      "$ref": "#/components/schemas/Operation",
+      "default": {
+       "ambient_C": 30.0,
+       "carbon_tph": 2.6,
+       "ef_mw": 32.0,
+       "flux_tph": 2.0,
+       "kiln_mw": 49.0,
+       "product": "FeNi",
+       "rain_mm_h": 0.0,
+       "wet_tph": 100.0,
+       "wind_m_s": 2.0
+      }
+     },
+     "plant": {
+      "$ref": "#/components/schemas/Plant",
+      "default": {
+       "dryer": {
+        "diameter_m": 5.0,
+        "hgg_max_mw": 16.0,
+        "length_m": 40.0,
+        "moisture_out_pct": 20.0,
+        "recycle_offgas": 0.3,
+        "ua_kw_k": 75.0
+       },
+       "furnace": {
+        "bank_t": 150.0,
+        "bath_contact": 0.47,
+        "cooling": "copper_cooler",
+        "electrode_d_m": 1.4,
+        "electrode_kg_t": 1.7,
+        "exchange_min": 40.0,
+        "hearth": "magnesia_97",
+        "hearth_backup": "fireclay_42",
+        "hearth_backup_m": 0.45,
+        "hearth_d_m": 15.5,
+        "hearth_m": 0.9,
+        "height_m": 5.6,
+        "k_ni_exchange": 190.0,
+        "leak_air_kg_s": 3.0,
+        "loss_elec": 0.045,
+        "metal_depth_m": 0.32,
+        "metal_tap_every_h": 6.0,
+        "metal_tap_t_h": 80.0,
+        "reactance_mohm": 3.0,
+        "rect_length_m": 24.0,
+        "roof_h_kw_m2k": 0.0045,
+        "settle_ref_min": 20.0,
+        "shape": "round_3",
+        "slag_depth_m": 1.15,
+        "slag_tap_every_h": 3.0,
+        "slag_tap_t_h": 150.0,
+        "trafo_mva": 42.0,
+        "v_secondary": 900.0,
+        "wall": "magnesia_97",
+        "wall_m": 0.6
+       },
+       "kiln": {
+        "bed_density": 1150.0,
+        "brick": "high_alumina_70",
+        "brick_m": 0.2,
+        "carbon_reactivity": 1.0,
+        "cells": 24,
+        "conv_coef": 0.4,
+        "dust_pct": 18.0,
+        "excess_air": 1.08,
+        "flame_frac": 0.22,
+        "insul": "calcium_silicate",
+        "insul_m": 0.02,
+        "leak_feed_kg_s": 5.0,
+        "leak_hood_kg_s": 2.2,
+        "length_m": 110.0,
+        "lifter_factor": 1.2,
+        "peclet": 32.0,
+        "repose_deg": 38.0,
+        "ring_m": 0.0,
+        "ring_x": 0.75,
+        "rpm": 0.85,
+        "secondary_air_C": 60.0,
+        "shell_air_share": 0.85,
+        "shell_d_m": 5.2,
+        "shell_m": 0.032,
+        "slope_deg": 1.5
+       },
+       "n_furnaces": 1,
+       "n_kilns": 1,
+       "transfer": {
+        "air_kg_s": 0.02,
+        "bin_cap_t": 180.0,
+        "bin_init_t": 70.0,
+        "delay_min": 20.0,
+        "ua_kw_k": 1.6
+       }
+      }
+     },
+     "sim": {
+      "$ref": "#/components/schemas/SimSpec",
+      "default": {
+       "campaign_day": 60.0,
+       "control_min": 10.0,
+       "dt_s": 30.0,
+       "hidden_mismatch": false,
+       "hours": 8.0,
+       "mpc_start_min": 30.0,
+       "mvs": [
+        "kiln_mw",
+        "ef_mw"
+       ],
+       "out_min": 10.0,
+       "policy": "fixed",
+       "seed": 7,
+       "shadow": false,
+       "weather": "constant"
+      }
+     },
+     "targets": {
+      "additionalProperties": {
+       "items": {
+        "type": "number"
+       },
+       "type": "array"
+      },
+      "description": "CV: [low, high] overrides",
+      "title": "Targets",
+      "type": "object"
+     }
+    },
+    "title": "Scenario",
+    "type": "object"
+   },
+   "SimRequest": {
+    "additionalProperties": false,
+    "example": {
+     "carbon_tph": 2.6,
+     "ef_mw": 32,
+     "fe_pct": 17,
+     "flux_tph": 2,
+     "hybrid": true,
+     "kiln_mw": 49,
+     "moisture_pct": 32,
+     "ni_pct": 1.8,
+     "product": "FeNi",
+     "stale": false,
+     "wet_tph": 100
+    },
+    "properties": {
+     "carbon_tph": {
+      "default": 2.6,
+      "maximum": 20.0,
+      "minimum": 0.0,
+      "title": "Carbon Tph",
+      "type": "number"
+     },
+     "ef_mw": {
+      "default": 32,
+      "maximum": 120.0,
+      "minimum": 2.0,
+      "title": "Ef Mw",
+      "type": "number"
+     },
+     "fe_pct": {
+      "default": 17,
+      "maximum": 50.0,
+      "minimum": 3.0,
+      "title": "Fe Pct",
+      "type": "number"
+     },
+     "flux_tph": {
+      "default": 2,
+      "maximum": 30.0,
+      "minimum": 0.0,
+      "title": "Flux Tph",
+      "type": "number"
+     },
+     "hybrid": {
+      "default": true,
+      "title": "Hybrid",
+      "type": "boolean"
+     },
+     "kiln_mw": {
+      "default": 49,
+      "maximum": 150.0,
+      "minimum": 5.0,
+      "title": "Kiln Mw",
+      "type": "number"
+     },
+     "moisture_pct": {
+      "default": 32,
+      "exclusiveMaximum": 60.0,
+      "minimum": 0.0,
+      "title": "Moisture Pct",
+      "type": "number"
+     },
+     "ni_pct": {
+      "default": 1.8,
+      "maximum": 6.0,
+      "minimum": 0.2,
+      "title": "Ni Pct",
+      "type": "number"
+     },
+     "product": {
+      "default": "FeNi",
+      "enum": [
+       "FeNi",
+       "NPI"
+      ],
+      "title": "Product",
+      "type": "string"
+     },
+     "stale": {
+      "default": false,
+      "title": "Stale",
+      "type": "boolean"
+     },
+     "wet_tph": {
+      "default": 100,
+      "exclusiveMinimum": 0.0,
+      "maximum": 250.0,
+      "title": "Wet Tph",
+      "type": "number"
+     }
+    },
+    "title": "SimRequest",
+    "type": "object"
+   },
+   "SimSpec": {
+    "additionalProperties": false,
+    "properties": {
+     "campaign_day": {
+      "default": 60,
+      "maximum": 900.0,
+      "minimum": 0.0,
+      "title": "Campaign Day",
+      "type": "number"
+     },
+     "control_min": {
+      "default": 10,
+      "maximum": 60.0,
+      "minimum": 5.0,
+      "title": "Control Min",
+      "type": "number"
+     },
+     "dt_s": {
+      "default": 30,
+      "maximum": 120.0,
+      "minimum": 5.0,
+      "title": "Dt S",
+      "type": "number"
+     },
+     "hidden_mismatch": {
+      "default": false,
+      "description": "simulated plant loses heat the predictor does not know about",
+      "title": "Hidden Mismatch",
+      "type": "boolean"
+     },
+     "hours": {
+      "default": 8,
+      "exclusiveMinimum": 0.0,
+      "maximum": 72.0,
+      "title": "Hours",
+      "type": "number"
+     },
+     "mpc_start_min": {
+      "default": 30,
+      "minimum": 0.0,
+      "title": "Mpc Start Min",
+      "type": "number"
+     },
+     "mvs": {
+      "items": {
+       "enum": [
+        "kiln_mw",
+        "ef_mw",
+        "carbon_tph",
+        "wet_tph"
+       ],
+       "type": "string"
+      },
+      "maxItems": 4,
+      "minItems": 1,
+      "title": "Mvs",
+      "type": "array"
+     },
+     "out_min": {
+      "default": 10,
+      "maximum": 60.0,
+      "minimum": 1.0,
+      "title": "Out Min",
+      "type": "number"
+     },
+     "policy": {
+      "default": "fixed",
+      "enum": [
+       "fixed",
+       "local_pid",
+       "mpc_physics",
+       "mpc_hybrid"
+      ],
+      "title": "Policy",
+      "type": "string"
+     },
+     "seed": {
+      "default": 7,
+      "title": "Seed",
+      "type": "integer"
+     },
+     "shadow": {
+      "default": false,
+      "description": "record counterfactual moves without applying them to the simulated plant",
+      "title": "Shadow",
+      "type": "boolean"
+     },
+     "weather": {
+      "default": "constant",
+      "enum": [
+       "constant",
+       "dry",
+       "monsoon"
+      ],
+      "title": "Weather",
+      "type": "string"
+     }
+    },
+    "title": "SimSpec",
+    "type": "object"
+   },
+   "StaticReq": {
+    "additionalProperties": false,
+    "properties": {
+     "calcine_C": {
+      "default": 3.0,
+      "maximum": 12.0,
+      "minimum": 0.0,
+      "title": "Calcine C",
+      "type": "number"
+     },
+     "calcine_T": {
+      "default": 880,
+      "maximum": 1050.0,
+      "minimum": 500.0,
+      "title": "Calcine T",
+      "type": "number"
+     },
+     "ni_met": {
+      "default": 0.35,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Ni Met",
+      "type": "number"
+     },
+     "offgas_T": {
+      "default": 240,
+      "maximum": 600.0,
+      "minimum": 120.0,
+      "title": "Offgas T",
+      "type": "number"
+     },
+     "scenario": {
+      "$ref": "#/components/schemas/Scenario",
+      "default": {
+       "events": [],
+       "materials": {
+        "coarse_fraction": 0.25,
+        "flux_type": "burnt_lime",
+        "fuel": {
+         "ash": 7.0,
+         "fc": 45.0,
+         "moisture": 10.0,
+         "s": 0.5,
+         "vm": 38.0
+        },
+        "fuel_type": "coal",
+        "mineral_host": "serpentine_goethite",
+        "moisture_pct": 32.0,
+        "ore": {
+         "Al2O3": 2.2,
+         "CaO": 0.4,
+         "Co": 0.05,
+         "Cr2O3": 1.0,
+         "Fe": 17.0,
+         "LOI": 9.0,
+         "MgO": 22.0,
+         "MnO": 0.3,
+         "Ni": 1.8,
+         "P": 0.005,
+         "S": 0.03,
+         "SiO2": 38.0,
+         "TiO2": 0.05
+        },
+        "reductant": {
+         "ash": 9.0,
+         "fc": 62.0,
+         "moisture": 7.0,
+         "s": 0.5,
+         "vm": 22.0
+        }
+       },
+       "name": "Base FeNi",
+       "operation": {
+        "ambient_C": 30.0,
+        "carbon_tph": 2.6,
+        "ef_mw": 32.0,
+        "flux_tph": 2.0,
+        "kiln_mw": 49.0,
+        "product": "FeNi",
+        "rain_mm_h": 0.0,
+        "wet_tph": 100.0,
+        "wind_m_s": 2.0
+       },
+       "plant": {
+        "dryer": {
+         "diameter_m": 5.0,
+         "hgg_max_mw": 16.0,
+         "length_m": 40.0,
+         "moisture_out_pct": 20.0,
+         "recycle_offgas": 0.3,
+         "ua_kw_k": 75.0
+        },
+        "furnace": {
+         "bank_t": 150.0,
+         "bath_contact": 0.47,
+         "cooling": "copper_cooler",
+         "electrode_d_m": 1.4,
+         "electrode_kg_t": 1.7,
+         "exchange_min": 40.0,
+         "hearth": "magnesia_97",
+         "hearth_backup": "fireclay_42",
+         "hearth_backup_m": 0.45,
+         "hearth_d_m": 15.5,
+         "hearth_m": 0.9,
+         "height_m": 5.6,
+         "k_ni_exchange": 190.0,
+         "leak_air_kg_s": 3.0,
+         "loss_elec": 0.045,
+         "metal_depth_m": 0.32,
+         "metal_tap_every_h": 6.0,
+         "metal_tap_t_h": 80.0,
+         "reactance_mohm": 3.0,
+         "rect_length_m": 24.0,
+         "roof_h_kw_m2k": 0.0045,
+         "settle_ref_min": 20.0,
+         "shape": "round_3",
+         "slag_depth_m": 1.15,
+         "slag_tap_every_h": 3.0,
+         "slag_tap_t_h": 150.0,
+         "trafo_mva": 42.0,
+         "v_secondary": 900.0,
+         "wall": "magnesia_97",
+         "wall_m": 0.6
+        },
+        "kiln": {
+         "bed_density": 1150.0,
+         "brick": "high_alumina_70",
+         "brick_m": 0.2,
+         "carbon_reactivity": 1.0,
+         "cells": 24,
+         "conv_coef": 0.4,
+         "dust_pct": 18.0,
+         "excess_air": 1.08,
+         "flame_frac": 0.22,
+         "insul": "calcium_silicate",
+         "insul_m": 0.02,
+         "leak_feed_kg_s": 5.0,
+         "leak_hood_kg_s": 2.2,
+         "length_m": 110.0,
+         "lifter_factor": 1.2,
+         "peclet": 32.0,
+         "repose_deg": 38.0,
+         "ring_m": 0.0,
+         "ring_x": 0.75,
+         "rpm": 0.85,
+         "secondary_air_C": 60.0,
+         "shell_air_share": 0.85,
+         "shell_d_m": 5.2,
+         "shell_m": 0.032,
+         "slope_deg": 1.5
+        },
+        "n_furnaces": 1,
+        "n_kilns": 1,
+        "transfer": {
+         "air_kg_s": 0.02,
+         "bin_cap_t": 180.0,
+         "bin_init_t": 70.0,
+         "delay_min": 20.0,
+         "ua_kw_k": 1.6
+        }
+       },
+       "sim": {
+        "campaign_day": 60.0,
+        "control_min": 10.0,
+        "dt_s": 30.0,
+        "hidden_mismatch": false,
+        "hours": 8.0,
+        "mpc_start_min": 30.0,
+        "mvs": [
+         "kiln_mw",
+         "ef_mw"
+        ],
+        "out_min": 10.0,
+        "policy": "fixed",
+        "seed": 7,
+        "shadow": false,
+        "weather": "constant"
+       },
+       "targets": {}
+      }
+     },
+     "slag_Ni": {
+      "default": 0.15,
+      "maximum": 1.0,
+      "minimum": 0.01,
+      "title": "Slag Ni",
+      "type": "number"
+     },
+     "target_grade": {
+      "default": 18,
+      "maximum": 60.0,
+      "minimum": 5.0,
+      "title": "Target Grade",
+      "type": "number"
+     }
+    },
+    "title": "StaticReq",
+    "type": "object"
+   },
+   "Transfer": {
+    "additionalProperties": false,
+    "properties": {
+     "air_kg_s": {
+      "default": 0.02,
+      "description": "air ingress to hot containers (reoxidation source)",
+      "maximum": 2.0,
+      "minimum": 0.0,
+      "title": "Air Kg S",
+      "type": "number"
+     },
+     "bin_cap_t": {
+      "default": 180,
+      "maximum": 2000.0,
+      "minimum": 10.0,
+      "title": "Bin Cap T",
+      "type": "number"
+     },
+     "bin_init_t": {
+      "default": 70,
+      "maximum": 2000.0,
+      "minimum": 0.0,
+      "title": "Bin Init T",
+      "type": "number"
+     },
+     "delay_min": {
+      "default": 20,
+      "maximum": 240.0,
+      "minimum": 0.0,
+      "title": "Delay Min",
+      "type": "number"
+     },
+     "ua_kw_k": {
+      "default": 1.6,
+      "maximum": 30.0,
+      "minimum": 0.0,
+      "title": "Ua Kw K",
+      "type": "number"
+     }
+    },
+    "title": "Transfer",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "description": "Rotary kiln-electric furnace digital twin, process simulator and supervisory advisory service. Synthetic demonstration: no plant data, no equipment writes.",
+  "title": "RKEF-TWIN API",
+  "version": "1.1.0"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/api/v1/blend": {
+   "post": {
+    "operationId": "blend_api_v1_blend_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BlendReq"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Blend",
+    "tags": [
+     "design"
+    ]
+   }
+  },
+  "/api/v1/config": {
+   "get": {
+    "operationId": "config_api_v1_config_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Config",
+    "tags": [
+     "service"
+    ]
+   }
+  },
+  "/api/v1/import/validate": {
+   "post": {
+    "operationId": "import_validate_api_v1_import_validate_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ImportReq"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Import Validate",
+    "tags": [
+     "data"
+    ]
+   }
+  },
+  "/api/v1/literature": {
+   "get": {
+    "operationId": "literature_api_v1_literature_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Published evidence behind the model constants, with references",
+    "tags": [
+     "analysis"
+    ]
+   }
+  },
+  "/api/v1/models": {
+   "get": {
+    "operationId": "models_api_v1_models_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Models",
+    "tags": [
+     "analysis"
+    ]
+   }
+  },
+  "/api/v1/recommendations/{rec}/review": {
+   "post": {
+    "operationId": "review_api_v1_recommendations__rec__review_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "rec",
+      "required": true,
+      "schema": {
+       "title": "Rec",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Review"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Record a decision. This never changes a set-point",
+    "tags": [
+     "advice"
+    ]
+   }
+  },
+  "/api/v1/runs": {
+   "get": {
+    "operationId": "list_runs_api_v1_runs_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 30,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "minimum": 0,
+       "title": "Offset",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Runs",
+    "tags": [
+     "runs"
+    ]
+   },
+   "post": {
+    "operationId": "create_run_api_v1_runs_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "idempotency-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Scenario"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Run",
+    "tags": [
+     "runs"
+    ]
+   }
+  },
+  "/api/v1/runs/{rid}": {
+   "get": {
+    "operationId": "run_state_api_v1_runs__rid__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "rid",
+      "required": true,
+      "schema": {
+       "title": "Rid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Run State",
+    "tags": [
+     "runs"
+    ]
+   }
+  },
+  "/api/v1/runs/{rid}/balances": {
+   "get": {
+    "operationId": "balances_api_v1_runs__rid__balances_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "rid",
+      "required": true,
+      "schema": {
+       "title": "Rid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Balances",
+    "tags": [
+     "runs"
+    ]
+   }
+  },
+  "/api/v1/runs/{rid}/cancel": {
+   "post": {
+    "operationId": "cancel_run_api_v1_runs__rid__cancel_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "rid",
+      "required": true,
+      "schema": {
+       "title": "Rid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Cancel Run",
+    "tags": [
+     "runs"
+    ]
+   }
+  },
+  "/api/v1/runs/{rid}/economics": {
+   "post": {
+    "operationId": "economics_api_v1_runs__rid__economics_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "rid",
+      "required": true,
+      "schema": {
+       "title": "Rid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Money"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Economics",
+    "tags": [
+     "analysis"
+    ]
+   }
+  },
+  "/api/v1/runs/{rid}/events": {
+   "post": {
+    "operationId": "add_events_api_v1_runs__rid__events_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "rid",
+      "required": true,
+      "schema": {
+       "title": "Rid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EventPost"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Add simulation events; the run is replayed as a new version",
+    "tags": [
+     "runs"
+    ]
+   }
+  },
+  "/api/v1/runs/{rid}/export": {
+   "get": {
+    "operationId": "export_api_v1_runs__rid__export_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "rid",
+      "required": true,
+      "schema": {
+       "title": "Rid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "format",
+      "required": false,
+      "schema": {
+       "default": "csv",
+       "enum": [
+        "csv",
+        "json",
+        "pdf"
+       ],
+       "title": "Format",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Export",
+    "tags": [
+     "runs"
+    ]
+   }
+  },
+  "/api/v1/runs/{rid}/field": {
+   "get": {
+    "operationId": "field_api_v1_runs__rid__field_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "rid",
+      "required": true,
+      "schema": {
+       "title": "Rid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "i",
+      "required": false,
+      "schema": {
+       "default": -1,
+       "title": "I",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "default": -3,
+       "title": "Cell",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Furnace lining temperature field and one kiln cross-section",
+    "tags": [
+     "analysis"
+    ]
+   }
+  },
+  "/api/v1/runs/{rid}/forecast": {
+   "post": {
+    "operationId": "forecast_api_v1_runs__rid__forecast_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "rid",
+      "required": true,
+      "schema": {
+       "title": "Rid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ForecastReq"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Forecast",
+    "tags": [
+     "advice"
+    ]
+   }
+  },
+  "/api/v1/runs/{rid}/history": {
+   "get": {
+    "operationId": "history_api_v1_runs__rid__history_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "rid",
+      "required": true,
+      "schema": {
+       "title": "Rid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "keys",
+      "required": false,
+      "schema": {
+       "default": "calcine_T,slag_T,make_grade",
+       "title": "Keys",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "t0",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "minimum": 0,
+       "title": "T0",
+       "type": "number"
+      }
+     },
+     {
+      "in": "query",
+      "name": "t1",
+      "required": false,
+      "schema": {
+       "default": 1000000000.0,
+       "title": "T1",
+       "type": "number"
+      }
+     },
+     {
+      "in": "query",
+      "name": "page",
+      "required": false,
+      "schema": {
+       "default": 1,
+       "minimum": 1,
+       "title": "Page",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "size",
+      "required": false,
+      "schema": {
+       "default": 500,
+       "maximum": 2000,
+       "minimum": 1,
+       "title": "Size",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "every",
+      "required": false,
+      "schema": {
+       "default": 1,
+       "maximum": 60,
+       "minimum": 1,
+       "title": "Every",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "History",
+    "tags": [
+     "runs"
+    ]
+   }
+  },
+  "/api/v1/runs/{rid}/mpc/solve": {
+   "post": {
+    "operationId": "mpc_solve_api_v1_runs__rid__mpc_solve_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "rid",
+      "required": true,
+      "schema": {
+       "title": "Rid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MpcReq"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Preview one MPC decision at the end of a run",
+    "tags": [
+     "advice"
+    ]
+   }
+  },
+  "/api/v1/runs/{rid}/observer": {
+   "get": {
+    "operationId": "observer_api_v1_runs__rid__observer_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "rid",
+      "required": true,
+      "schema": {
+       "title": "Rid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Observer",
+    "tags": [
+     "analysis"
+    ]
+   }
+  },
+  "/api/v1/runs/{rid}/recommendations": {
+   "get": {
+    "operationId": "rec_list_api_v1_runs__rid__recommendations_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "rid",
+      "required": true,
+      "schema": {
+       "title": "Rid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Rec List",
+    "tags": [
+     "advice"
+    ]
+   }
+  },
+  "/api/v1/runs/{rid}/reconcile": {
+   "get": {
+    "operationId": "reconcile_run_api_v1_runs__rid__reconcile_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "rid",
+      "required": true,
+      "schema": {
+       "title": "Rid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "gross",
+      "required": false,
+      "schema": {
+       "default": "none",
+       "enum": [
+        "none",
+        "Ni fed",
+        "Ni tapped + stack",
+        "Fe fed",
+        "Fe tapped + stack"
+       ],
+       "title": "Gross",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "seed",
+      "required": false,
+      "schema": {
+       "default": 3,
+       "title": "Seed",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Reconcile Run",
+    "tags": [
+     "analysis"
+    ]
+   }
+  },
+  "/api/v1/runs/{rid}/replay": {
+   "get": {
+    "operationId": "replay_api_v1_runs__rid__replay_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "rid",
+      "required": true,
+      "schema": {
+       "title": "Rid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "t_min",
+      "required": true,
+      "schema": {
+       "minimum": 0,
+       "title": "T Min",
+       "type": "number"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "What was known at one moment: released data only",
+    "tags": [
+     "runs"
+    ]
+   }
+  },
+  "/api/v1/runs/{rid}/result": {
+   "get": {
+    "operationId": "run_result_api_v1_runs__rid__result_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "rid",
+      "required": true,
+      "schema": {
+       "title": "Rid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "version",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Version"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Everything the operator desk needs for one run",
+    "tags": [
+     "runs"
+    ]
+   }
+  },
+  "/api/v1/simulate": {
+   "post": {
+    "operationId": "simulate_api_v1_simulate_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SimRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Bounded synchronous comparison: fixed policy versus MPC",
+    "tags": [
+     "simulation"
+    ]
+   }
+  },
+  "/api/v1/static": {
+   "post": {
+    "operationId": "static_api_v1_static_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StaticReq"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Steady-state mass, element and heat balance with sizing guidance",
+    "tags": [
+     "design"
+    ]
+   }
+  },
+  "/api/v1/templates": {
+   "get": {
+    "operationId": "templates_api_v1_templates_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Templates",
+    "tags": [
+     "data"
+    ]
+   }
+  },
+  "/api/v1/templates/{name}": {
+   "get": {
+    "operationId": "template_csv_api_v1_templates__name__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "name",
+      "required": true,
+      "schema": {
+       "title": "Name",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Template Csv",
+    "tags": [
+     "data"
+    ]
+   }
+  },
+  "/api/v1/thermo": {
+   "get": {
+    "operationId": "thermo_api_v1_thermo_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "x-api-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Thermo",
+    "tags": [
+     "analysis"
+    ]
+   }
+  },
+  "/health": {
+   "get": {
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Health",
+    "tags": [
+     "service"
+    ]
+   }
+  },
+  "/ready": {
+   "get": {
+    "operationId": "ready_ready_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Ready",
+    "tags": [
+     "service"
+    ]
+   }
+  }
+ }
+}

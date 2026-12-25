@@ -1,0 +1,13 @@
+{
+ "product": "FeNi",
+ "wet_tph": 100,
+ "moisture_pct": 32,
+ "ni_pct": 1.8,
+ "fe_pct": 17,
+ "carbon_tph": 2.6,
+ "flux_tph": 2,
+ "kiln_mw": 49,
+ "ef_mw": 32,
+ "hybrid": true,
+ "stale": false
+}

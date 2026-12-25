@@ -1,0 +1,221 @@
+{
+ "basis": "Reference FeNi case, 14 h, one constant changed at a time, fuel and power fixed",
+ "base": {
+  "calcine_T": 876.2,
+  "calc_Fe2": 76.2,
+  "slag_T": 1584.6,
+  "arc_pct": 40.6,
+  "make_grade": 16.81,
+  "rec_inst": 96.05,
+  "kwh_t_calc": 480.3
+ },
+ "cases": [
+  {
+   "name": "Gas-to-bed coefficient a",
+   "low": 0.28,
+   "high": 0.52,
+   "at_low": {
+    "calcine_T": 859.0,
+    "calc_Fe2": 51.4,
+    "slag_T": 1580.5,
+    "arc_pct": 42.8,
+    "make_grade": 18.34,
+    "rec_inst": 95.94,
+    "kwh_t_calc": 495.6
+   },
+   "at_high": {
+    "calcine_T": 982.6,
+    "calc_Fe2": 96.8,
+    "slag_T": 1657.6,
+    "arc_pct": 48.7,
+    "make_grade": 17.63,
+    "rec_inst": 96.46,
+    "kwh_t_calc": 490.8
+   }
+  },
+  {
+   "name": "Axial Peclet number",
+   "low": 16,
+   "high": 64,
+   "at_low": {
+    "calcine_T": 874.1,
+    "calc_Fe2": 67.7,
+    "slag_T": 1582.4,
+    "arc_pct": 41.5,
+    "make_grade": 17.39,
+    "rec_inst": 96.0,
+    "kwh_t_calc": 484.1
+   },
+   "at_high": {
+    "calcine_T": 877.2,
+    "calc_Fe2": 80.6,
+    "slag_T": 1585.7,
+    "arc_pct": 40.1,
+    "make_grade": 16.56,
+    "rec_inst": 96.07,
+    "kwh_t_calc": 478.0
+   }
+  },
+  {
+   "name": "Carbon reactivity factor",
+   "low": 0.8,
+   "high": 1.2,
+   "at_low": {
+    "calcine_T": 880.8,
+    "calc_Fe2": 69.1,
+    "slag_T": 1583.0,
+    "arc_pct": 41.2,
+    "make_grade": 17.19,
+    "rec_inst": 96.01,
+    "kwh_t_calc": 482.1
+   },
+   "at_high": {
+    "calcine_T": 873.7,
+    "calc_Fe2": 82.7,
+    "slag_T": 1585.8,
+    "arc_pct": 40.0,
+    "make_grade": 16.49,
+    "rec_inst": 96.07,
+    "kwh_t_calc": 477.8
+   }
+  },
+  {
+   "name": "Dust entrainment, %",
+   "low": 9,
+   "high": 36,
+   "at_low": {
+    "calcine_T": 876.8,
+    "calc_Fe2": 77.0,
+    "slag_T": 1584.3,
+    "arc_pct": 40.6,
+    "make_grade": 16.78,
+    "rec_inst": 96.05,
+    "kwh_t_calc": 479.9
+   },
+   "at_high": {
+    "calcine_T": 875.0,
+    "calc_Fe2": 74.4,
+    "slag_T": 1585.6,
+    "arc_pct": 40.5,
+    "make_grade": 16.87,
+    "rec_inst": 96.05,
+    "kwh_t_calc": 480.8
+   }
+  },
+  {
+   "name": "Ni exchange constant",
+   "low": 86,
+   "high": 1000,
+   "at_low": {
+    "calcine_T": 876.2,
+    "calc_Fe2": 76.2,
+    "slag_T": 1584.7,
+    "arc_pct": 40.5,
+    "make_grade": 16.71,
+    "rec_inst": 95.42,
+    "kwh_t_calc": 480.3
+   },
+   "at_high": {
+    "calcine_T": 876.2,
+    "calc_Fe2": 76.2,
+    "slag_T": 1584.5,
+    "arc_pct": 40.6,
+    "make_grade": 16.88,
+    "rec_inst": 96.48,
+    "kwh_t_calc": 480.2
+   }
+  },
+  {
+   "name": "Droplet settling time, min",
+   "low": 10,
+   "high": 40,
+   "at_low": {
+    "calcine_T": 876.2,
+    "calc_Fe2": 76.2,
+    "slag_T": 1584.6,
+    "arc_pct": 40.6,
+    "make_grade": 16.79,
+    "rec_inst": 96.83,
+    "kwh_t_calc": 480.2
+   },
+   "at_high": {
+    "calcine_T": 876.2,
+    "calc_Fe2": 76.2,
+    "slag_T": 1584.6,
+    "arc_pct": 40.6,
+    "make_grade": 16.84,
+    "rec_inst": 94.95,
+    "kwh_t_calc": 480.4
+   }
+  },
+  {
+   "name": "Bath contact factor",
+   "low": 0.33,
+   "high": 0.66,
+   "at_low": {
+    "calcine_T": 876.3,
+    "calc_Fe2": 76.2,
+    "slag_T": 1610.2,
+    "arc_pct": 19.6,
+    "make_grade": 16.92,
+    "rec_inst": 96.2,
+    "kwh_t_calc": 496.1
+   },
+   "at_high": {
+    "calcine_T": 876.2,
+    "calc_Fe2": 76.2,
+    "slag_T": 1565.7,
+    "arc_pct": 55.9,
+    "make_grade": 16.73,
+    "rec_inst": 95.93,
+    "kwh_t_calc": 468.8
+   }
+  },
+  {
+   "name": "Roof loss coefficient, kW/m²K",
+   "low": 0.003,
+   "high": 0.007,
+   "at_low": {
+    "calcine_T": 876.3,
+    "calc_Fe2": 76.3,
+    "slag_T": 1584.4,
+    "arc_pct": 40.4,
+    "make_grade": 16.75,
+    "rec_inst": 96.02,
+    "kwh_t_calc": 472.4
+   },
+   "at_high": {
+    "calcine_T": 876.1,
+    "calc_Fe2": 76.0,
+    "slag_T": 1585.1,
+    "arc_pct": 40.8,
+    "make_grade": 16.91,
+    "rec_inst": 96.1,
+    "kwh_t_calc": 493.6
+   }
+  },
+  {
+   "name": "Slag liquidus shift, °C",
+   "low": -40,
+   "high": 40,
+   "at_low": {
+    "calcine_T": 876.2,
+    "calc_Fe2": 76.1,
+    "slag_T": 1553.0,
+    "arc_pct": 36.5,
+    "make_grade": 16.73,
+    "rec_inst": 95.88,
+    "kwh_t_calc": 469.6
+   },
+   "at_high": {
+    "calcine_T": 876.3,
+    "calc_Fe2": 76.2,
+    "slag_T": 1617.1,
+    "arc_pct": 44.2,
+    "make_grade": 16.89,
+    "rec_inst": 96.21,
+    "kwh_t_calc": 491.7
+   }
+  }
+ ]
+}

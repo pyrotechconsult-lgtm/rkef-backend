@@ -1,0 +1,228 @@
+{
+ "basis": "No plant data and no per-plant tuning. Agreement with published ranges is a plausibility check, not a calibration. Slag-loss constants, dust and roof loss are fitted to published figures, so agreement on recovery and dust is not independent.",
+ "span": [
+  {
+   "quantity": "kwh_t_calcine",
+   "model": 480.33,
+   "low": 379,
+   "high": 620,
+   "inside": true,
+   "source": "Survey of 13 plants, mean 502"
+  },
+  {
+   "quantity": "slag_T",
+   "model": 1585.35,
+   "low": 1500,
+   "high": 1650,
+   "inside": true,
+   "source": "Survey"
+  },
+  {
+   "quantity": "metal_T",
+   "model": 1490.91,
+   "low": 1350,
+   "high": 1550,
+   "inside": true,
+   "source": "Survey"
+  },
+  {
+   "quantity": "calcine_T",
+   "model": 876.25,
+   "low": 700,
+   "high": 1050,
+   "inside": true,
+   "source": "Survey, electric-furnace plants"
+  },
+  {
+   "quantity": "slag_Fe",
+   "model": 11.1,
+   "low": 4.6,
+   "high": 20,
+   "inside": true,
+   "source": "Survey, saprolite FeNi plants"
+  },
+  {
+   "quantity": "recovery",
+   "model": 96.97,
+   "low": 87,
+   "high": 98,
+   "inside": true,
+   "source": "Survey"
+  },
+  {
+   "quantity": "grade",
+   "model": 16.81,
+   "low": 16,
+   "high": 39,
+   "inside": true,
+   "source": "Survey, FeNi plants"
+  },
+  {
+   "quantity": "power_density",
+   "model": 169.59,
+   "low": 94,
+   "high": 329,
+   "inside": true,
+   "source": "Survey, kW/m2"
+  },
+  {
+   "quantity": "dust_pct",
+   "model": 10.07,
+   "low": 3,
+   "high": 25,
+   "inside": true,
+   "source": "Survey"
+  },
+  {
+   "quantity": "slag_superheat",
+   "model": 93.31,
+   "low": 50,
+   "high": 110,
+   "inside": true,
+   "source": "INFACON XII: ~1550 liquidus, ~1600 tapping; JOM 2016: ~50 above melting"
+  }
+ ],
+ "sweep": [
+  {
+   "carbon_tph": 1.7,
+   "grade": 57.89585187675834,
+   "recovery": 89.5440163147191,
+   "slag_Fe": 17.860110336497048,
+   "slag_FeO": 22.977113516656434,
+   "partition": 250.62385950989608,
+   "slag_Ni": 0.21288159997172768,
+   "metal_C": 0.011325011626147435
+  },
+  {
+   "carbon_tph": 2.1,
+   "grade": 27.591361812685268,
+   "recovery": 94.52604185875298,
+   "slag_Fe": 15.025585114223915,
+   "slag_FeO": 19.330483872666814,
+   "partition": 248.69198940030347,
+   "slag_Ni": 0.11781773938782734,
+   "metal_C": 0.023123441309362315
+  },
+  {
+   "carbon_tph": 2.6,
+   "grade": 16.810254750307475,
+   "recovery": 96.03573923417677,
+   "slag_Fe": 11.153392262907811,
+   "slag_FeO": 14.3488900847907,
+   "partition": 201.01905718735534,
+   "slag_Ni": 0.09114179275601254,
+   "metal_C": 0.07942668398822476
+  },
+  {
+   "carbon_tph": 3.1,
+   "grade": 13.17689510228269,
+   "recovery": 96.64659566327674,
+   "slag_Fe": 8.31364155458148,
+   "slag_FeO": 10.695537829128368,
+   "partition": 182.92288917479462,
+   "slag_Ni": 0.08045077016999272,
+   "metal_C": 0.2729453989201426
+  },
+  {
+   "carbon_tph": 3.65,
+   "grade": 11.31986340987443,
+   "recovery": 97.03534128701688,
+   "slag_Fe": 6.282310501701087,
+   "slag_FeO": 8.08222115232354,
+   "partition": 167.38338067605235,
+   "slag_Ni": 0.07342920722183614,
+   "metal_C": 0.9224005564330936
+  },
+  {
+   "carbon_tph": 4.3,
+   "grade": 10.137987298672154,
+   "recovery": 97.25573946665241,
+   "slag_Fe": 5.072003560893194,
+   "slag_FeO": 6.52515574539199,
+   "partition": 153.05157292560864,
+   "slag_Ni": 0.07045693050103437,
+   "metal_C": 2.4250279289551564
+  }
+ ],
+ "grade_recovery": [
+  {
+   "plant": "A",
+   "grade": 35.0,
+   "recovery_published": 93.8,
+   "recovery_model_same_grade": 93.3,
+   "deviation": -0.5,
+   "slag_Fe_published": 14.7,
+   "inside_sweep": true
+  },
+  {
+   "plant": "B",
+   "grade": 30.0,
+   "recovery_published": 87.5,
+   "recovery_model_same_grade": 94.1,
+   "deviation": 6.6,
+   "slag_Fe_published": 14.9,
+   "inside_sweep": true
+  },
+  {
+   "plant": "C",
+   "grade": 18.0,
+   "recovery_published": 97.5,
+   "recovery_model_same_grade": 95.9,
+   "deviation": -1.6,
+   "slag_Fe_published": 8.5,
+   "inside_sweep": true
+  },
+  {
+   "plant": "D",
+   "grade": 19.5,
+   "recovery_published": 96.0,
+   "recovery_model_same_grade": 95.7,
+   "deviation": -0.3,
+   "slag_Fe_published": 4.6,
+   "inside_sweep": true
+  },
+  {
+   "plant": "E",
+   "grade": 20.0,
+   "recovery_published": 97.0,
+   "recovery_model_same_grade": 95.6,
+   "deviation": -1.4,
+   "slag_Fe_published": 5.0,
+   "inside_sweep": true
+  },
+  {
+   "plant": "F",
+   "grade": 17.5,
+   "recovery_published": 97.0,
+   "recovery_model_same_grade": 95.9,
+   "deviation": -1.1,
+   "slag_Fe_published": null,
+   "inside_sweep": true
+  }
+ ],
+ "plant_F": {
+  "plant": "F",
+  "note": "published Ni and SiO2/MgO, assumed 13 % Fe, carbon set for grade",
+  "grade_model": 18.732423845683034,
+  "grade_published": [
+   17,
+   18
+  ],
+  "recovery_model": 96.34531204011707,
+  "recovery_published": 97.0,
+  "slag_T_model": 1639.0278432961145,
+  "slag_T_published": 1600,
+  "liquidus_model": 1527.173343763563,
+  "liquidus_published": 1550,
+  "metal_T_model": 1545.333464379345,
+  "metal_T_published": [
+   1500,
+   1550
+  ]
+ },
+ "mean_abs_dev_recovery": 1.92,
+ "sources": [
+  "Warner et al., JOM, April 2006, laterite smelter survey (pyrometallurgy.co.za/Mintek/Files/2006JOMLateriteSurvey.pdf)",
+  "INFACON XII, 2010, 94 MW ferronickel furnace (pyrometallurgy.co.za/InfaconXII/697-Rodd.pdf)"
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "method": "Fit slag nickel loss to ten published smelters: 1/P = FeO/(K Fe) + e, where P = %Ni alloy / %Ni slag.",
+ "K_wt": 253.0,
+ "K_mole": 197.0,
+ "K_mole_p5": 86.0,
+ "K_mole_p50": 200.0,
+ "entrained_pct": 0.39,
+ "entrained_p5": 0.31,
+ "entrained_p95": 0.46,
+ "upper_note": "The data do not bound K from above: resampling allows very large values, that is, losses that are almost all entrained metal.",
+ "plants": [
+  {
+   "plant": "A",
+   "partition": 257.0,
+   "slag_FeO": 17.9,
+   "alloy_Ni": 38.9,
+   "K_apparent_wt": 76.0,
+   "partition_fit": 196.0
+  },
+  {
+   "plant": "B",
+   "partition": 175.0,
+   "slag_FeO": 18.9,
+   "alloy_Ni": 35.0,
+   "K_apparent_wt": 51.4,
+   "partition_fit": 196.0
+  },
+  {
+   "plant": "C",
+   "partition": 205.0,
+   "slag_FeO": 15.2,
+   "alloy_Ni": 22.5,
+   "K_apparent_wt": 40.5,
+   "partition_fit": 212.0
+  },
+  {
+   "plant": "D",
+   "partition": 215.0,
+   "slag_FeO": 19.2,
+   "alloy_Ni": 30.0,
+   "K_apparent_wt": 59.4,
+   "partition_fit": 199.0
+  },
+  {
+   "plant": "E",
+   "partition": 264.0,
+   "slag_FeO": 6.4,
+   "alloy_Ni": 20.0,
+   "K_apparent_wt": 22.5,
+   "partition_fit": 234.0
+  },
+  {
+   "plant": "F",
+   "partition": 185.0,
+   "slag_FeO": 7.3,
+   "alloy_Ni": 25.0,
+   "K_apparent_wt": 19.0,
+   "partition_fit": 231.0
+  },
+  {
+   "plant": "G",
+   "partition": 213.0,
+   "slag_FeO": 5.9,
+   "alloy_Ni": 19.15,
+   "K_apparent_wt": 16.5,
+   "partition_fit": 236.0
+  },
+  {
+   "plant": "H",
+   "partition": 170.0,
+   "slag_FeO": 45.0,
+   "alloy_Ni": 17.0,
+   "K_apparent_wt": 93.1,
+   "partition_fit": 164.0
+  },
+  {
+   "plant": "I",
+   "partition": 100.0,
+   "slag_FeO": 42.1,
+   "alloy_Ni": 15.0,
+   "K_apparent_wt": 50.0,
+   "partition_fit": 169.0
+  },
+  {
+   "plant": "J",
+   "partition": 210.0,
+   "slag_FeO": 10.9,
+   "alloy_Ni": 20.0,
+   "K_apparent_wt": 30.0,
+   "partition_fit": 222.0
+  }
+ ]
+}

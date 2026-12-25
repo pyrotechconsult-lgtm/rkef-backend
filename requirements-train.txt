@@ -1,0 +1,3 @@
+# offline retraining of the residual model; the running service does not need scikit-learn
+-r requirements-dev.txt
+scikit-learn==1.10.0
