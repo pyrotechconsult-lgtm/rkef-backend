@@ -2,7 +2,7 @@
 title: "RKEF-TWIN deployment guide"
 subtitle: "Two GitHub repositories, FastAPI backend and static frontend on Render"
 author: "Extractmet Private Limited"
-date: "Version 1.1.0, December 2026"
+date: "Version 1.1.1, December 2026"
 ---
 
 # Before you start
@@ -14,9 +14,9 @@ You have two archives. Each one is a complete repository and must become its own
 | `rkef-backend.zip` | `rkef-backend` | Render Web Service, Python 3.12 |
 | `rkef-frontend.zip` | `rkef-frontend` | Render Static Site, built with Node 22 |
 
-You need a GitHub account, a Render account, and for local trials Python 3.12 (64-bit) and Node 22.
+You need a GitHub account, a Render account, and for local trials Python 3.12 (64-bit) and Node 20 or later (tested on 22 and 26).
 
-**What has been tested.** Both repositories were installed from the final archives into clean folders on Linux, tested, and exercised together in a real browser. The Render steps below follow Render's documentation as read on 24 December 2026. No Render or GitHub deployment has been made from here, because that needs your accounts. The Windows commands are standard but were not run on Windows. The service was also run against a local PostgreSQL 16 database, restarted, backed up and restored.
+**What has been tested.** Both repositories were installed from the final archives into clean folders on Linux, tested, and exercised together in a real browser. The Render steps below follow Render's documentation as read on 24 December 2026. No Render or GitHub deployment has been made from here, because that needs your accounts. The Windows commands were not run on Windows here. A user report showed that the frontend's local server returned "Not found" on Windows in version 1.1.0; version 1.1.1 corrects it, tested with Windows path rules. The service was also run against a local PostgreSQL 16 database, restarted, backed up and restored.
 
 # 1. Run it on your own computer
 
@@ -186,7 +186,7 @@ Frontend, backend and model files form one set. To go back:
 
 1. In Render open each service, choose **Events**, find the last good deploy and choose **Rollback**. Do both services.
 2. If the database schema changed, restore the backup taken before the release.
-3. Check `/health`: the revision must match the frontend release.
+3. Check `/health`: the first two numbers of the revision must match the frontend release. Frontend 1.1.1 works with backend 1.1.0.
 
 # 9. Fixes for common problems
 
@@ -197,6 +197,8 @@ Frontend, backend and model files form one set. To go back:
 | `No module named app` | Started from the wrong folder | Start from the folder that contains `app`. |
 | `Missing script: build` | Wrong frontend root | `package.json` must be at the top level. |
 | `API_BASE_URL must be an origin` | A path or slash was added | Use only `https://host`. |
+| `npm run dev` runs, but the page says "Not found" (Windows, frontend 1.1.0) | The local server misread the home page address | Use frontend 1.1.1, or open `http://127.0.0.1:5173/index.html` |
+| npm warns about install scripts for esbuild | npm 11 asks before it runs install scripts | No action if the terminal then shows `dist ready` |
 | Page loads, but "Cannot reach the service" | CORS, or the backend is asleep | Open `/health` first. Then compare `ALLOWED_ORIGINS` with the address bar, character by character. |
 | 404 on an API path | Wrong base or path | API paths start with `/api/v1`. |
 | 401 | Keys are set | Choose **Enter access key** on the desk. |
